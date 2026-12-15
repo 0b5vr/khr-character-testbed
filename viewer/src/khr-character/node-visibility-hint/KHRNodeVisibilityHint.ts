@@ -1,29 +1,34 @@
+import type { Object3D } from 'three';
 import { isVisibilityHintRoleVisible } from '../visibility-hint/isVisibilityHintRoleVisible.ts';
 import type { KHRNodeVisibilityHintItem } from './KHRNodeVisibilityHintItem.ts';
 
 export class KHRNodeVisibilityHint {
   public readonly items: readonly KHRNodeVisibilityHintItem[];
-  private _view: string | ReadonlySet<string> = 'third_person';
 
   public constructor(items: readonly KHRNodeVisibilityHintItem[]) {
     this.items = items;
   }
 
-  /** Select context without mutating authored or animated state. */
-  public setView(view: string | ReadonlySet<string>): void {
-    this._view = view;
-  }
+  /**
+   * Applies the visibility hints while the render callback runs synchronously.
+   * Restores the previous visibility even if the callback throws.
+   */
+  public withView<T>(view: string | ReadonlySet<string>, render: () => T): T {
+    // save the current visibility state of all nodes
+    const tempState = new Map<Object3D, boolean>();
+    for (const item of this.items) {
+      tempState.set(item.node, item.node.visible);
+    }
 
-  /** Synchronous render scope: temporary instance state is always restored, even on failure. */
-  public withView<T>(view: string | ReadonlySet<string> = this._view, render: () => T): T {
-    const state = new Map(this.items.map(item => [item.node, item.node.visible]));
     try {
+      // apply the visibility to each node and render
       for (const item of this.items) {
         item.node.visible = item.node.visible && isVisibilityHintRoleVisible(item.roles, view);
       }
       return render();
     } finally {
-      for (const [object, visible] of state) {
+      // restore the original visibility state
+      for (const [object, visible] of tempState) {
         object.visible = visible;
       }
     }

@@ -86,9 +86,7 @@ const paramsVisibility = {
   view: 'third_person' as 'first_person' | 'third_person',
 };
 const guiVisibility = inspector.createParameters('Visibility');
-guiVisibility.add(paramsVisibility, 'view', ['first_person', 'third_person']).onChange(() => {
-  updateVisibility();
-});
+guiVisibility.add(paramsVisibility, 'view', ['first_person', 'third_person']);
 
 // == gui for expressions ==========================================================================
 const paramsExpressions: Record<string, number> = {};
@@ -212,7 +210,6 @@ async function handleLoadGLTF(url: string) {
 
     // setup GUI
     setupExpressionsGUI();
-    updateVisibility();
     updateSkeletonMappingHelperVisibility();
 
     // add the gltf root to the scene
@@ -246,11 +243,6 @@ function updateCameraHintHelper() {
 
   cameraHintHelper.visible = true;
   updateCameraHintHelperTransform(hint);
-}
-
-function updateVisibility() {
-  currentNodeVisibilityHint?.setView(paramsVisibility.view);
-  currentMeshPrimitiveVisibilityHint?.setView(paramsVisibility.view);
 }
 
 function updateSkeletonMappingHelperVisibility() {
