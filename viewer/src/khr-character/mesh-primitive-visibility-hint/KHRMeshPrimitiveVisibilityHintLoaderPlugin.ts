@@ -1,4 +1,4 @@
-import { validateVisibilityRoles } from '../visibility-hint/isVisibilityHintRoleVisible.ts';
+import { validateVisibilityRoles } from '../visibility-hint/validateVisibilityRoles.ts';
 import type * as THREE from 'three';
 import {
   type GLTF,

@@ -1,4 +1,4 @@
-import { validateVisibilityRoles } from '../visibility-hint/isVisibilityHintRoleVisible.ts';
+import { validateVisibilityRoles } from '../visibility-hint/validateVisibilityRoles.ts';
 import {
   type GLTF,
   type GLTFLoaderPlugin,
