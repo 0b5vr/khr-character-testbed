@@ -39,7 +39,9 @@ export class KHRCharacterSkeletonLoaderPlugin implements GLTFLoaderPlugin {
       return null;
     }
 
-    if (!isExtensionUsed) console.warn('KHR_character_skeleton_mapping is required but missing from extensionsUsed.');
+    if (!isExtensionUsed) {
+      console.warn('KHR_character_skeleton_mapping is required but missing from extensionsUsed.');
+    }
 
     const extension = json.extensions?.['KHR_character_skeleton_mapping'] as KHRCharacterSkeletonMappingSchema | undefined;
     if (!extension || typeof extension !== 'object' || Array.isArray(extension)) {
@@ -79,10 +81,14 @@ export class KHRCharacterSkeletonLoaderPlugin implements GLTFLoaderPlugin {
         const node = await gltf.parser.getDependency('node', sourceNodeIndex);
         targetJointNameToNodeMap.set(targetJointName, node);
       }
-      if (targetJointNameToNodeMap.size) skeletalRigMappings.set(targetRigName, targetJointNameToNodeMap);
+      if (targetJointNameToNodeMap.size) {
+        skeletalRigMappings.set(targetRigName, targetJointNameToNodeMap);
+      }
     }
 
-    if (!skeletalRigMappings.size) return skip('No usable skeletal mappings.');
+    if (!skeletalRigMappings.size) {
+      return skip('No usable skeletal mappings.');
+    }
     skeletonMapping.skeletalRigMappings = skeletalRigMappings;
 
     return skeletonMapping;
