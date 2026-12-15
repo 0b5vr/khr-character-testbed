@@ -44,7 +44,9 @@ export class KHRMeshPrimitiveVisibilityHintLoaderPlugin
       return null;
     }
 
-    if (json.extensionsRequired?.includes(EXTENSION_NAME)) console.warn(`${EXTENSION_NAME} must not be required`);
+    if (json.extensionsRequired?.includes(EXTENSION_NAME)) {
+      console.warn(`${EXTENSION_NAME} must not be required`);
+    }
 
     const items: KHRMeshPrimitiveVisibilityHintItem[] = [];
 
@@ -61,12 +63,13 @@ export class KHRMeshPrimitiveVisibilityHintLoaderPlugin
           return;
         }
 
-        if (!validateVisibilityRoles(extension.roles)) return;
-        items.push({
-          object,
-          roles: extension.roles,
-          label: extension.label,
-        });
+        if (validateVisibilityRoles(extension.roles)) {
+          items.push({
+            object,
+            roles: extension.roles,
+            label: extension.label,
+          });
+        }
       });
     }
 

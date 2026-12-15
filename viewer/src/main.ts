@@ -267,17 +267,25 @@ renderer.setAnimationLoop(() => {
   updateCameraHintHelper();
   currentAnimationMixer?.update(delta);
   currentExpressionManager?.update(delta);
-  const render = () => {
+
+  let render = () => {
     css2dRenderer.render(scene, camera);
     renderer.render(scene, camera);
   };
-  const renderPrimitives = () => currentMeshPrimitiveVisibilityHint
-    ? currentMeshPrimitiveVisibilityHint.withView([paramsVisibility.view], render) : render();
-  if (currentNodeVisibilityHint) {
-    currentNodeVisibilityHint.withView([paramsVisibility.view], renderPrimitives);
-  } else {
-    renderPrimitives();
+
+  const primitiveVisibilityHint = currentMeshPrimitiveVisibilityHint;
+  if (primitiveVisibilityHint) {
+    const render_ = render;
+    render = () => primitiveVisibilityHint.withView([paramsVisibility.view], render_);
   }
+
+  const nodeVisibilityHint = currentNodeVisibilityHint;
+  if (nodeVisibilityHint) {
+    const render_ = render;
+    render = () => nodeVisibilityHint.withView([paramsVisibility.view], render_);
+  }
+
+  render();
 });
 
 // == handle dnd ===================================================================================
