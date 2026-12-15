@@ -13,7 +13,7 @@ export class KHRMeshPrimitiveVisibilityHint {
    * Applies the visibility hints while the render callback runs synchronously.
    * Restores the previous visibility even if the callback throws.
    */
-  public withView<T>(view: string | ReadonlySet<string>, render: () => T): T {
+  public withView<T>(view: readonly string[], render: () => T): T {
     // save the current visibility state of all nodes
     const tempState = new Map<Object3D, boolean>();
     for (const item of this.items) {

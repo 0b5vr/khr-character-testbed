@@ -272,9 +272,9 @@ renderer.setAnimationLoop(() => {
     renderer.render(scene, camera);
   };
   const renderPrimitives = () => currentMeshPrimitiveVisibilityHint
-    ? currentMeshPrimitiveVisibilityHint.withView(paramsVisibility.view, render) : render();
+    ? currentMeshPrimitiveVisibilityHint.withView([paramsVisibility.view], render) : render();
   if (currentNodeVisibilityHint) {
-    currentNodeVisibilityHint.withView(paramsVisibility.view, renderPrimitives);
+    currentNodeVisibilityHint.withView([paramsVisibility.view], renderPrimitives);
   } else {
     renderPrimitives();
   }
